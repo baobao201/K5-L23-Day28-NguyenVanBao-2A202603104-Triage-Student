@@ -19,7 +19,7 @@
 
 **T5 – Cách kiểm tra trước khi sửa nhãn.** Tôi kiểm tra các ứng viên LBL của mình trên toàn track. Tôi đếm điểm BEV bằng hai cách, xoay tọa độ về hệ trục của hộp và kiểm tra điểm nằm phía trong cả bốn cạnh. Hai cách cho cùng kết quả.
 
-- Với `set_size`, tôi thử giữ cố định chiều dài và chiều rộng ở mọi frame và đếm lại số điểm bị loại. Thu từng hộp theo cùng một tỷ lệ có thể cho kết quả khác vì kích thước ban đầu thay đổi theo thời gian. Cần kiểm tra thêm chiều cao trước khi áp dụng.
+- Với `set_size`, tôi lấy riêng trung vị chiều dài và chiều rộng của các nhãn trong đoạn lỗi, nhân mỗi trung vị với 0,8 rồi thử cùng cặp kích thước đó trên toàn track, giữ nguyên tâm và hướng từng hộp. **Thu còn 80% nghĩa là giảm 20% mỗi chiều.** Tôi đếm số điểm ban đầu còn nằm trong hộp thử, đối chiếu với phương án lấy kích thước từ ngoài đoạn lỗi. Đây là phép thử trên BEV. P3 cần kiểm thêm chiều cao trước khi áp dụng.
 - Với nhãn chồng nhau, tôi so số điểm chung với số điểm riêng của từng hộp rồi kiểm tra quỹ đạo ở hai đầu đoạn chồng khi có frame liền kề. Hai track có frame chung không đáp ứng điều kiện của `merge`. Chỉ dựa vào IoU cao cũng chưa đủ để quyết định xóa nhãn.
 
 **Nâng cao.** Tôi đề xuất [5 tính năng CVAT đầu tiên](../../ket-qua/cvat_features.md) kèm cách đo trước và sau. Trong đó, cảnh báo vùng mất điểm giúp người rà kiểm tra các vật lân cận trước khi xóa nhãn.
