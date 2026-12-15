@@ -17,7 +17,7 @@ Giao thức chuẩn (`BEV IoU ≥ 0,3`, greedy, class-agnostic, cộng tử/mẫ
 | SNS | 9 | 40 |
 | PRC | 2 | 40 |
 
-*(Sẽ đối chiếu chốt cuối ngay khi hợp nhất `ket-qua/triage.json`).*
+*(Đã đối chiếu chốt cuối 40/40 đúng thứ tự với `ket-qua/triage.json` và `ket-qua/sample40.json`, 40/40 có số liệu định lượng.)*
 
 **Giới hạn quy phần suy giảm recall:** Chưa đủ chứng cứ để nhân thẳng tỉ lệ mẫu 40 vào mức giảm `−3,59 đ%` vì mẫu ưu tiên lấy trước **24/40 episode cấu trúc** (`13 id, 7 size, 3 cls, 1 yaw` — đều là hộp `TP`) và chỉ mô tả v2. Đối chiếu trực tiếp cùng cặp hộp `(seq, frame, track)` trên `6816` hộp nhãn: `5438` `TP→TP`, **`245` `TP→FN`**, `0` `FN→TP`, `1133` `FN→FN`. Trong `245` `TP→FN`, **`210/245` (85,7%) là `Class 5`** và **`243/245` (99,2%) có `≥ 8` điểm LiDAR** (`433/458 → 225/458`) → suy giảm mới chủ yếu do **`MDL`**; còn `815/1133` (71,9%) lỗi nền có `< 8` điểm LiDAR (`603` hộp `0` điểm).
 
