@@ -22,6 +22,11 @@
 - Với `set_size`, tôi lấy riêng trung vị chiều dài và chiều rộng của các nhãn trong đoạn lỗi, nhân mỗi trung vị với 0,8 rồi thử cùng cặp kích thước đó trên toàn track, giữ nguyên tâm và hướng từng hộp. **Thu còn 80% nghĩa là giảm 20% mỗi chiều.** Tôi đếm số điểm ban đầu còn nằm trong hộp thử, đối chiếu với phương án lấy kích thước từ ngoài đoạn lỗi. Đây là phép thử trên BEV. P3 cần kiểm thêm chiều cao trước khi áp dụng.
 - Với nhãn chồng nhau, tôi so số điểm chung với số điểm riêng của từng hộp rồi kiểm tra quỹ đạo ở hai đầu đoạn chồng khi có frame liền kề. Hai track có frame chung không đáp ứng điều kiện của `merge`. Chỉ dựa vào IoU cao cũng chưa đủ để quyết định xóa nhãn.
 
+**Đối chiếu [bản sửa của P3](../../ket-qua/fixes.csv) tại tag `fixes-d28` (`7333cda`).** Tôi nhập tệp vào thẻ 4, tải lại và xuất lại. Cả 30 dòng hợp lệ và giữ nguyên thứ tự, nội dung. Đây là kiểm tra định dạng và thứ tự áp dụng. Điểm cải thiện chất lượng nhãn do coach chấm.
+
+- **Phạm vi xóa.** Tôi đếm mỗi bộ (sequence, ID nhãn, frame) một lần, tính cả hai đầu khoảng xóa. Cả dữ liệu nhãn gốc và trình xem đều cho **28 hộp trong 12 lệnh**. Con số này khác 25 hộp ghi trong báo cáo của P3 tại `657423a`.
+- **Thay kích thước.** Tính gộp trên 5/6 track có điểm chiếu nằm trong hộp gốc, kích thước trong tệp giữ 587/598 lượt điểm BEV (98,16%). Tôi chỉ tính tỷ lệ khi mẫu số dương. Số điểm LiDAR trong `support.csv` và số điểm chiếu trong trình xem là hai phép đếm riêng.
+
 **Nâng cao.** Tôi đề xuất [5 tính năng CVAT đầu tiên](../../ket-qua/cvat_features.md) kèm cách đo trước và sau. Trong đó, cảnh báo vùng mất điểm giúp người rà kiểm tra các vật lân cận trước khi xóa nhãn.
 
 ## Kiểm chứng và điều đã học
