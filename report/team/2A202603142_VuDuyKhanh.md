@@ -7,13 +7,17 @@
 
 **T1 – Chốt mẫu dùng chung.** Tôi chạy `python check_setup.py` và `python -m evalkit --sample 004` trên 5 sequence. Cả 40 mã và thứ tự trong [mẫu nhóm](../../ket-qua/sample40.json) trùng với kết quả của CLI và tệp xuất từ [công cụ phân loại](../../error_triage.html). Với v2 và IoU BEV ≥ 0,3, nhóm lấy 40 trong 1.009 episode. Bốn phần lần lượt là #01–10, #11–20, #21–30 và #31–40.
 
-**T2–T3 – Tìm dấu hiệu lỗi theo thời gian.** Tôi đếm mỗi track trên từng phía nhãn hoặc dự đoán một lần trong mỗi frame có lỗi, kể cả khi có nhiều loại lỗi. Với khoảng đứt trước frame g, tôi xét từ g−2 đến g+1 và gộp các cửa sổ chồng nhau. Ở sequence 03, v2 có trung bình 13,13 track lỗi/frame gần khoảng đứt (105/8), so với 8,19 ở phần còn lại (426/52). V1 cũng tăng từ 6,73 (350/52) lên 11,00 (88/8). Đây là lý do để kiểm tra đồng bộ dữ liệu trước khi quy lỗi cho riêng v2.
+**T2–T3 – Tìm dấu hiệu lỗi theo thời gian.** Tôi đếm mỗi track trên từng phía nhãn hoặc dự đoán một lần trong mỗi frame có lỗi, kể cả khi có nhiều loại lỗi. Với khoảng đứt trước frame g, tôi xét từ g−2 đến g+1 và gộp các cửa sổ chồng nhau. Ở sequence 03, v2 có trung bình 13,13 track lỗi/frame gần khoảng đứt (105/8), so với 8,19 ở phần còn lại (426/52). V1 cũng tăng từ 6,73 (350/52) lên 11,00 (88/8). Tôi thử lại phép dịch thời gian của [P1](../../ket-qua/slices.md) trên đoạn 22–26. Ghép nhãn với dự đoán v2 của frame kế tiếp tăng số cặp khớp từ 6/91 lên 82/91. Đây là dấu hiệu lệch đồng bộ cần kiểm tra, không dùng để thay đổi điểm chuẩn.
 
-**T4 – Phân loại #21–30.** Tôi mở cả 5 bản đồ nhiệt, kiểm các frame lỗi và lân cận trên trình xem BEV, rồi đối chiếu v1 và v2 trên cùng hộp nhãn. Sau khi nhập, tải lại trang và xuất lại, 10/10 mục trùng nội dung và có số trong bằng chứng. Phân bố sơ bộ của riêng phần 103 là **4 MDL, 2 LBL, 4 SNS và 0 PRC**.
+**T4 – Phân loại #21–30.** Tôi mở cả 5 bản đồ nhiệt, kiểm các frame lỗi và lân cận trên trình xem BEV, rồi đối chiếu v1 và v2 trên cùng hộp nhãn. Sau khi nhập, tải lại trang và xuất lại, 10/10 mục trùng nội dung và có số trong bằng chứng. Phần 103 có **4 MDL, 2 LBL, 4 SNS và 0 PRC**. [Phản biện của Điệp](2A202603057_NguyenTuanDiep.md) đồng ý 5/5 mã ở #21–25.
 
-- Trong 6 episode `miss`, 2 episode class 5 có đủ điểm ở cả 15 lượt lỗi. V1 khớp 11/15 lượt, còn v2 bỏ cả 15. Trên cả 5 sequence, nếu chỉ xét nhãn class 5 có ít nhất 8 điểm, v1 khớp 433/458 và v2 khớp 225/458. Tôi ưu tiên kiểm tra bộ phát hiện class 5.
+- Trong 6 episode `miss`, 2 episode class 5 có ít nhất 8 điểm LiDAR ở cả 15 lượt lỗi. V1 khớp 11/15 lượt, còn v2 bỏ cả 15. Trên cả 5 sequence, recall class 5 giảm 40,23 điểm phần trăm (441/522 → 231/522). Khi chỉ xét nhãn class 5 có ít nhất 8 điểm, recall giảm 45,41 điểm (433/458 → 225/458). Điểm thưa chưa giải thích được mức giảm này.
 - Ở 4 episode `miss` còn lại, cả hai bản cùng bỏ 29/29 lượt. Trên mỗi lượt, vùng ±5° quanh hướng vật từ 3 m trở ra trống điểm BEV trong khi các vùng khác vẫn có điểm. Xóa nhãn ở đây có thể che mất sự cố cảm biến.
 - Hai ứng viên LBL cần P3 kiểm thêm là kích thước nhãn tăng bất thường và nhãn khác class chồng nhau. Với trường hợp đầu, khi giảm thử chiều dài và rộng còn 80% quanh tâm, vẫn giữ 172/172 lượt điểm BEV trong 5 frame. Với trường hợp sau, IoU giữa các nhãn chồng nhau có trung vị 0,935 trên 7 frame. Cần kiểm toàn track và số cụm điểm độc lập trước khi sửa.
+
+**Phản biện #11–15.** Tôi đã đo độc lập 5 mục để đối chiếu với bản xuất của Kiên. Ở #12 và #13, tỷ số chiều dài dự đoán so với nhãn có trung vị 0,99 ở v1 và 0,61 ở v2. Hộp v2 chỉ phủ 1.104/2.296 lượt điểm BEV nằm trong nhãn trên 16 frame lỗi. Tôi đề nghị kiểm tra mô hình trước khi sửa nhãn. Ở #15, cùng 3 track đổi ID ngay sau khoảng đứt trên cả hai phiên bản nên cần kiểm tra cách khởi tạo lại tracker.
+
+**Nâng cao.** Tôi đề xuất [5 tính năng CVAT đầu tiên](../../ket-qua/cvat_features.md) kèm cách đo trước và sau. Trong đó, cảnh báo vùng mất điểm giúp người rà kiểm tra các vật lân cận trước khi xóa nhãn.
 
 ## Kiểm chứng và điều đã học
 
@@ -22,7 +26,7 @@
 | Episode | 13 | 13 | 7 | 3 | 3 | 1 | 40 |
 | Lượt lỗi theo frame | 18 | 73 | 27 | 13 | 13 | 3 | 147 |
 
-Tôi đếm các frame thực sự có lỗi trong `frames` của từng episode và kiểm lại với `evalkit`. Cộng cả khoảng từ đầu đến cuối cho 157 lượt, thừa 10 do quy tắc nối các lỗi cách nhau tối đa 2 frame trống. Một frame có thể đóng góp nhiều lượt lỗi trên các track khác nhau.
+Tôi đếm các frame thực sự có lỗi trong `frames` của từng episode và kiểm lại với `evalkit`. Cộng cả khoảng từ đầu đến cuối cho 157 lượt, thừa 10 do quy tắc nối các lỗi cách nhau tối đa 2 frame trống. Có 147 lượt lỗi trên 117 cặp (sequence, frame) phân biệt vì một frame có thể chứa nhiều lỗi.
 
 Trong mẫu, `id` và `miss` cùng chiếm 13/40 episode. Nếu đếm theo lượt lỗi, `miss` chiếm 73/147 còn `id` chỉ chiếm 18/147. Cách đếm theo episode tránh để một lỗi kéo dài lấn át các sự cố khác. Mẫu ưu tiên 24 episode `id/cls/yaw/size`, nên tỷ lệ này chưa đủ để phân bổ mức giảm recall cho từng nguyên nhân.
 
