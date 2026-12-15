@@ -15,7 +15,11 @@
 - Ở 4 episode `miss` còn lại, cả hai bản cùng bỏ 29/29 lượt. Trên mỗi lượt, vùng ±5° quanh hướng vật từ 3 m trở ra trống điểm BEV trong khi các vùng khác vẫn có điểm. Xóa nhãn ở đây có thể che mất sự cố cảm biến.
 - Hai ứng viên LBL có dấu hiệu nhãn phình và nhãn khác class chồng nhau. Tôi kiểm tra thêm cả hai trước khi đề xuất thao tác cho P3.
 
-**Phản biện #11–15.** Tôi đã đo độc lập 5 mục để đối chiếu với bản xuất của Kiên. Ở hai episode lỗi kích thước, tỷ số chiều dài dự đoán so với nhãn có trung vị 0,99 ở v1 và 0,61 ở v2. Hộp v2 chỉ phủ 1.104/2.296 lượt điểm BEV nằm trong nhãn trên 16 frame lỗi. Tôi đề nghị kiểm tra mô hình trước khi sửa nhãn. Tôi cũng thấy nhiều track cùng đổi ID ngay sau khoảng đứt trên cả hai phiên bản nên đề nghị kiểm tra cách khởi tạo lại tracker.
+**Phản biện #11–15.** Tôi đo độc lập 5 mục. [Kiên](2A202603090_HoTrungKien.md) đã ghi nhận phản biện và thống nhất cách phân biệt lỗi kích thước của v2 với lỗi nhãn trùng. Ở hai episode lỗi kích thước, tỷ số chiều dài dự đoán so với nhãn có trung vị 0,99 ở v1 và 0,61 ở v2. Hộp v2 chỉ phủ 1.104/2.296 lượt điểm BEV nằm trong nhãn trên 16 frame lỗi. Tôi đề nghị kiểm tra mô hình trước khi sửa nhãn. Tôi cũng thấy nhiều track cùng đổi ID ngay sau khoảng đứt trên cả hai phiên bản nên đề nghị kiểm tra cách khởi tạo lại tracker.
+
+**T4 – Hợp nhất mẫu 004.** Tôi dùng bản xuất của Bảo, của tôi và của Điệp. Với #11–20, tôi phân loại lại từ dữ liệu thực hành vì chưa nhận được tệp gốc của Kiên. Phân bố ở phần này khớp báo cáo của Kiên (4 MDL, 4 LBL, 1 SNS, 1 PRC). Tôi chưa thể đối chiếu từng câu bằng chứng với bản gốc.
+
+Sau khi nhập bốn phần vào trình xem, tôi kiểm tra lại sau khi tải lại trang và xuất `ket-qua/triage.json`. Cả 40 mục đúng thứ tự mẫu, 40/40 có số trong bằng chứng, không trùng hay xung đột. Kết quả **19 MDL, 10 LBL, 9 SNS và 2 PRC** khớp tổng trong [báo cáo nhóm](group_report.md). Tôi đã lọc 10 ứng viên LBL cho P3 và chuẩn bị hai tệp T4 để gửi qua kênh nội bộ theo [hướng dẫn nộp bài](../../SUBMISSION.md).
 
 **T5 – Cách kiểm tra trước khi sửa nhãn.** Tôi kiểm tra các ứng viên LBL của mình trên toàn track. Tôi đếm điểm BEV bằng hai cách, xoay tọa độ về hệ trục của hộp và kiểm tra điểm nằm phía trong cả bốn cạnh. Hai cách cho cùng kết quả.
 
@@ -24,7 +28,7 @@
 
 **Đối chiếu [bản sửa của P3](../../ket-qua/fixes.csv) tại tag `fixes-d28` (`7333cda`).** Tôi nhập tệp vào thẻ 4, tải lại và xuất lại. Cả 30 dòng hợp lệ và giữ nguyên thứ tự, nội dung. Đây là kiểm tra định dạng và thứ tự áp dụng. Điểm cải thiện chất lượng nhãn do coach chấm.
 
-- **Phạm vi xóa.** Tôi đếm mỗi bộ (sequence, ID nhãn, frame) một lần, tính cả hai đầu khoảng xóa. Cả dữ liệu nhãn gốc và trình xem đều cho **28 hộp trong 12 lệnh**. Con số này khác 25 hộp ghi trong báo cáo của P3 tại `657423a`.
+- **Phạm vi xóa.** Tôi đếm mỗi bộ (sequence, ID nhãn, frame) một lần, tính cả hai đầu khoảng xóa. Cả dữ liệu nhãn gốc và trình xem đều cho **28 hộp trong 12 lệnh**. Bảo đã cập nhật [báo cáo nhóm](group_report.md) và [báo cáo cá nhân](2A202603104_NguyenVanBao.md) theo kết quả đối chiếu tại `7640303`.
 - **Thay kích thước.** Tính gộp trên 5/6 track có điểm chiếu nằm trong hộp gốc, kích thước trong tệp giữ 587/598 lượt điểm BEV (98,16%). Tôi chỉ tính tỷ lệ khi mẫu số dương. Số điểm LiDAR trong `support.csv` và số điểm chiếu trong trình xem là hai phép đếm riêng.
 
 **Nâng cao.** Tôi đề xuất [5 tính năng CVAT đầu tiên](../../ket-qua/cvat_features.md) kèm cách đo trước và sau. Trong đó, cảnh báo vùng mất điểm giúp người rà kiểm tra các vật lân cận trước khi xóa nhãn.
