@@ -13,9 +13,14 @@
 
 - Trong 6 episode `miss`, 2 episode class 5 có ít nhất 8 điểm LiDAR ở cả 15 lượt lỗi. V1 khớp 11/15 lượt, còn v2 bỏ cả 15. Trên cả 5 sequence, recall class 5 giảm 40,23 điểm phần trăm (441/522 → 231/522). Khi chỉ xét nhãn class 5 có ít nhất 8 điểm, recall giảm 45,41 điểm (433/458 → 225/458). Điểm thưa chưa giải thích được mức giảm này.
 - Ở 4 episode `miss` còn lại, cả hai bản cùng bỏ 29/29 lượt. Trên mỗi lượt, vùng ±5° quanh hướng vật từ 3 m trở ra trống điểm BEV trong khi các vùng khác vẫn có điểm. Xóa nhãn ở đây có thể che mất sự cố cảm biến.
-- Hai ứng viên LBL cần P3 kiểm thêm là kích thước nhãn tăng bất thường và nhãn khác class chồng nhau. Với trường hợp đầu, khi giảm thử chiều dài và rộng còn 80% quanh tâm, vẫn giữ 172/172 lượt điểm BEV trong 5 frame. Với trường hợp sau, IoU giữa các nhãn chồng nhau có trung vị 0,935 trên 7 frame. Cần kiểm toàn track và số cụm điểm độc lập trước khi sửa.
+- Hai ứng viên LBL có dấu hiệu nhãn phình và nhãn khác class chồng nhau. Tôi kiểm tra thêm cả hai trước khi đề xuất thao tác cho P3.
 
-**Phản biện #11–15.** Tôi đã đo độc lập 5 mục để đối chiếu với bản xuất của Kiên. Ở #12 và #13, tỷ số chiều dài dự đoán so với nhãn có trung vị 0,99 ở v1 và 0,61 ở v2. Hộp v2 chỉ phủ 1.104/2.296 lượt điểm BEV nằm trong nhãn trên 16 frame lỗi. Tôi đề nghị kiểm tra mô hình trước khi sửa nhãn. Ở #15, cùng 3 track đổi ID ngay sau khoảng đứt trên cả hai phiên bản nên cần kiểm tra cách khởi tạo lại tracker.
+**Phản biện #11–15.** Tôi đã đo độc lập 5 mục để đối chiếu với bản xuất của Kiên. Ở hai episode lỗi kích thước, tỷ số chiều dài dự đoán so với nhãn có trung vị 0,99 ở v1 và 0,61 ở v2. Hộp v2 chỉ phủ 1.104/2.296 lượt điểm BEV nằm trong nhãn trên 16 frame lỗi. Tôi đề nghị kiểm tra mô hình trước khi sửa nhãn. Tôi cũng thấy nhiều track cùng đổi ID ngay sau khoảng đứt trên cả hai phiên bản nên đề nghị kiểm tra cách khởi tạo lại tracker.
+
+**T5 – Cách kiểm tra trước khi sửa nhãn.** Tôi kiểm tra các ứng viên LBL của mình trên toàn track. Tôi đếm điểm BEV bằng hai cách, xoay tọa độ về hệ trục của hộp và kiểm tra điểm nằm phía trong cả bốn cạnh. Hai cách cho cùng kết quả.
+
+- Với `set_size`, tôi thử giữ cố định chiều dài và chiều rộng ở mọi frame và đếm lại số điểm bị loại. Thu từng hộp theo cùng một tỷ lệ có thể cho kết quả khác vì kích thước ban đầu thay đổi theo thời gian. Cần kiểm tra thêm chiều cao trước khi áp dụng.
+- Với nhãn chồng nhau, tôi so số điểm chung với số điểm riêng của từng hộp rồi kiểm tra quỹ đạo ở hai đầu đoạn chồng khi có frame liền kề. Hai track có frame chung không đáp ứng điều kiện của `merge`. Chỉ dựa vào IoU cao cũng chưa đủ để quyết định xóa nhãn.
 
 **Nâng cao.** Tôi đề xuất [5 tính năng CVAT đầu tiên](../../ket-qua/cvat_features.md) kèm cách đo trước và sau. Trong đó, cảnh báo vùng mất điểm giúp người rà kiểm tra các vật lân cận trước khi xóa nhãn.
 
