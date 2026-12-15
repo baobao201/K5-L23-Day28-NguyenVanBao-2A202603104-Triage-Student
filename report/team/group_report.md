@@ -23,7 +23,7 @@ Giao thức chuẩn (`BEV IoU ≥ 0,3`, greedy, class-agnostic, cộng tử/mẫ
 
 ## Căn cứ sửa nhãn
 
-*(Bổ sung số thứ tự dòng cụ thể từ `ket-qua/fixes.csv` và điểm khôi phục từ Coach sau tag `fixes-d28` của P3).* Nguyên tắc sửa (`≤ 30` thao tác) chỉ dựa trên điểm LiDAR: thu gọn kích thước nhãn phình bất thường, xử lý cặp nhãn trùng hộp/tráo ID và track đổi class nội bộ; **không** xóa nhãn vùng mất cung góc `SNS` và **không** sửa ăn theo v2. Các ca thiếu nhãn vật thật ngoài 6 lệnh chuyển thành khuyến nghị rà CVAT.
+Đã nộp `ket-qua/fixes.csv` (**30/30 thao tác**, 0 lỗi định dạng, tag `fixes-d28`), hoàn toàn dựa trên bằng chứng LiDAR & liên tục quỹ đạo (không sửa theo v2, không xóa nhãn vùng mất cung góc `SNS`): **dòng 1–6 (`set_size`)** thu gọn 6 track ô tô phình diện tích `1,83–2,02×` về kích thước frame chuẩn (giữ `95,7%–100%` điểm BEV LiDAR, gồm `171/172` điểm ở `#23`); **dòng 7–18 (`delete_label`)** xóa 25 hộp nhãn trùng lặp (`BEV IoU = 0,82–1,00` trên cùng cụm điểm, gồm `#05/#24`); **dòng 19–24 (`set_class`)** chuẩn hóa 6 track tự đổi class nội bộ theo kích thước cụm điểm; **dòng 25–28 (`split+merge`)** sửa tráo ID 2 track (`#08`, `Δy` mượt cả v1/v2); **dòng 29–30 (`merge`)** nối 2 track đứt gãy liền frame có khoảng cách bù ego `0,08 m` và `0,40 m`. Các ca thiếu nhãn vật thật ngoài 6 lệnh chuyển thành khuyến nghị rà CVAT. *(Phần chất lượng nhãn khôi phục sẽ cập nhật sau khi Coach chấm.)*
 
 ## Phát hiện
 
