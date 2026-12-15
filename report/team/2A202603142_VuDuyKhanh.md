@@ -29,6 +29,7 @@ Tôi xuất `ket-qua/triage.json` trước và sau khi tải lại trình xem. H
 **Đối chiếu [bản sửa của P3](../../ket-qua/fixes.csv) tại tag `fixes-d28` (`7333cda`).** Tôi nhập tệp vào thẻ 4, tải lại và xuất lại. Cả 30 dòng hợp lệ và giữ nguyên thứ tự, nội dung. Đây là kiểm tra định dạng và thứ tự áp dụng. Điểm cải thiện chất lượng nhãn do coach chấm.
 
 - **Phạm vi xóa.** Tôi đếm mỗi bộ (sequence, ID nhãn, frame) một lần, tính cả hai đầu khoảng xóa. Cả dữ liệu nhãn gốc và trình xem đều cho **28 hộp trong 12 lệnh**. Bảo đã cập nhật [báo cáo nhóm](group_report.md) và [báo cáo cá nhân](2A202603104_NguyenVanBao.md) theo kết quả đối chiếu tại `7640303`.
+- **Độ chồng lấn khi xóa.** Với mỗi hộp bị xóa, tôi lấy IoU BEV lớn nhất với các hộp còn lại cùng sequence và frame. Trên 28 hộp, khoảng này là **0,717–0,995**, trong đó 27/28 đạt ít nhất 0,82. Nếu lấy trung bình theo từng lệnh xóa rồi so 12 giá trị, khoảng là **0,826–0,995**. Cả hai phép đếm đều cho kết quả như nhau trước và sau sáu lệnh `set_size`. Tôi kiểm tra chéo bằng `evalkit` và Shapely. Khi trình bày cần nêu rõ đơn vị tính.
 - **Thay kích thước.** Tính gộp trên 5/6 track có điểm chiếu nằm trong hộp gốc, kích thước trong tệp giữ 587/598 lượt điểm BEV (98,16%). Tôi chỉ tính tỷ lệ khi mẫu số dương. Số điểm LiDAR trong `support.csv` và số điểm chiếu trong trình xem là hai phép đếm riêng.
 
 **Nâng cao.** Tôi đề xuất [5 tính năng CVAT đầu tiên](../../ket-qua/cvat_features.md) kèm cách đo trước và sau. Trong đó, cảnh báo vùng mất điểm giúp người rà kiểm tra các vật lân cận trước khi xóa nhãn.
