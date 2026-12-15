@@ -58,3 +58,12 @@ Mỗi ô recall ghi cả tỉ lệ và tử số / mẫu số (`a/b`), dùng cù
 1. **Lát `< 8` điểm LiDAR trong hộp nhãn:** Recall chỉ đạt **`8,2% (73/888)` ở v1 và `8,0% (71/888)` ở v2** (riêng `0 điểm` chỉ `7,1% 46/649` vs `6,9% 45/649`). Khoảng `817` hộp `FN` trong lát này lặp lại giống hệt nhau trên cả hai phiên bản và tập trung thành từng mảng mất điểm theo cung góc ở `sequence_01, 03, 04, 05` — bắt nguồn từ giới hạn cảm biến/che khuất (`SNS`) hoặc hộp nhãn còn sót ở vùng không có điểm (`LBL`), không phải thoái lui của v2.
 2. **Khoảng xa `≥ 50 m` và cuối sequence (`f40–59`):** Recall thấp đều ở cả v1 và v2 (`74,5% 1085/1456` vs `74,4% 1083/1456` ở `≥ 50 m`, chênh chỉ `-0,14 điểm %`), phản ánh suy giảm mật độ tia LiDAR theo cự ly.
 3. **Đoạn `f22–26` sau `gap@21` ở `sequence_03`:** Cả v1 (`f22: 2/35`) và v2 (`f22: 2/35`) cùng sụp recall và tăng vọt FP do lệch pha `+1` frame giữa nhãn và dự đoán (`PRC`).
+
+## 3. Đối chiếu từng cặp hộp `(seq, frame, track)` & IDSW theo class
+
+- **Chuyển trạng thái từng hộp nhãn giữa v1 và v2 (trên toàn bộ `6816` hộp nhãn):**
+  - `TP(v1) → TP(v2)`: **`5438`** hộp
+  - `TP(v1) → FN(v2)`: **`245`** hộp (`FN→TP = 0`), trong đó **`210/245` (85,7%)** là `Class 5` và **`243/245` (99,2%)** có **`≥ 8` điểm LiDAR**
+  - `FN(v1) → FN(v2)`: **`1133`** hộp (lỗi nền ở cả hai bản), trong đó **`815/1133` (71,9%)** có `< 8` điểm LiDAR (`603` hộp `0 điểm`)
+- **Lát giao `Class 5` có `≥ 8` điểm LiDAR:** `v1 = 94,5% (433/458)` → `v2 = 49,1% (225/458)` (`-45,41 điểm %`), khẳng định sụp đổ của `Class 5` xảy ra ngay trên vùng có tín hiệu LiDAR đầy đủ.
+- **Phân bố IDSW theo class (`v1 → v2`):** `Class 1: 39 → 66`, `Class 2: 8 → 10`, `Class 3: 0 → 0`, `Class 4: 2 → 11`, `Class 5: 0 → 7` (tổng `49 → 94`, `+91,8%`).
