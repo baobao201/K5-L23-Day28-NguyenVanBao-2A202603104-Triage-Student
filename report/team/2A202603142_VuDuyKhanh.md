@@ -17,9 +17,9 @@
 
 **Phản biện #11–15.** Tôi đo độc lập 5 mục. [Kiên](2A202603090_HoTrungKien.md) đã ghi nhận phản biện và thống nhất cách phân biệt lỗi kích thước của v2 với lỗi nhãn trùng. Ở hai episode lỗi kích thước, tỷ số chiều dài dự đoán so với nhãn có trung vị 0,99 ở v1 và 0,61 ở v2. Hộp v2 chỉ phủ 1.104/2.296 lượt điểm BEV nằm trong nhãn trên 16 frame lỗi. Tôi đề nghị kiểm tra mô hình trước khi sửa nhãn. Tôi cũng thấy nhiều track cùng đổi ID ngay sau khoảng đứt trên cả hai phiên bản nên đề nghị kiểm tra cách khởi tạo lại tracker.
 
-**T4 – Hợp nhất mẫu 004.** Tôi dùng bản xuất của Bảo, của tôi và của Điệp. Với #11–20, tôi phân loại lại từ dữ liệu thực hành vì chưa nhận được tệp gốc của Kiên. Phân bố ở phần này khớp báo cáo của Kiên (4 MDL, 4 LBL, 1 SNS, 1 PRC). Tôi chưa thể đối chiếu từng câu bằng chứng với bản gốc.
+**T4 – Hợp nhất mẫu 004.** Tôi đã nhập đủ bốn bản xuất gốc của Bảo, Kiên, tôi và Điệp. Cả 10 mã của Kiên khớp với kết quả tôi đo độc lập ở #11–20, gồm 5 mục phản biện. Bản hợp nhất giữ nguyên câu bằng chứng của từng thành viên.
 
-Sau khi nhập bốn phần vào trình xem, tôi kiểm tra lại sau khi tải lại trang và xuất `ket-qua/triage.json`. Cả 40 mục đúng thứ tự mẫu, 40/40 có số trong bằng chứng, không trùng hay xung đột. Kết quả **19 MDL, 10 LBL, 9 SNS và 2 PRC** khớp tổng trong [báo cáo nhóm](group_report.md). Tôi đã lọc 10 ứng viên LBL cho P3 và chuẩn bị hai tệp T4 để gửi qua kênh nội bộ theo [hướng dẫn nộp bài](../../SUBMISSION.md).
+Tôi xuất `ket-qua/triage.json` trước và sau khi tải lại trình xem. Hai lần xuất cho cùng nội dung. Cả 40 mục đúng thứ tự mẫu, 40/40 có số trong bằng chứng, không trùng hay xung đột. Kết quả **19 MDL, 10 LBL, 9 SNS và 2 PRC** khớp [báo cáo nhóm](group_report.md) và [slide 4](../../ket-qua/present.pdf). Tôi đã lọc 10 ứng viên LBL cho P3 và chuẩn bị hai tệp T4 để gửi qua kênh nội bộ theo [hướng dẫn nộp bài](../../SUBMISSION.md).
 
 **T5 – Cách kiểm tra trước khi sửa nhãn.** Tôi kiểm tra các ứng viên LBL của mình trên toàn track. Tôi đếm điểm BEV bằng hai cách, xoay tọa độ về hệ trục của hộp và kiểm tra điểm nằm phía trong cả bốn cạnh. Hai cách cho cùng kết quả.
 
